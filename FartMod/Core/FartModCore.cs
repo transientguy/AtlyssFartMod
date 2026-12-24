@@ -96,7 +96,20 @@ namespace FartMod
             if (!bundle) 
             {
                 string modPath = Path.GetDirectoryName(Info.Location);
-                bundle = AssetUtils.LoadAssetBundle(Path.Combine(modPath, "Assets/atlyss"));
+                string assetsPath = Path.Combine(modPath, "Assets");
+
+                string[] filePaths = Directory.GetFiles(assetsPath, "*.*", SearchOption.TopDirectoryOnly);
+
+                foreach (string path in filePaths)
+                {
+                    string fileName = Path.GetFileName(path); // e.g., "save1.json"
+                    Debug.Log($"Found file: {fileName} at {path}");
+
+                    bundle = AssetUtils.LoadAssetBundle(path);
+
+                    if (bundle)
+                        break;
+                }
             }
 
             return bundle;
